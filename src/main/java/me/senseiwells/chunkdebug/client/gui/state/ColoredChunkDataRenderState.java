@@ -1,8 +1,8 @@
 package me.senseiwells.chunkdebug.client.gui.state;
 
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.gui.render.TextureSetup;
 import net.minecraft.client.renderer.state.gui.GuiElementRenderState;
@@ -13,7 +13,7 @@ import org.jspecify.annotations.Nullable;
 import java.util.List;
 
 public record ColoredChunkDataRenderState(
-    RenderPipeline pipeline,
+    GuiPipeline pipeline,
     TextureSetup textureSetup,
     Matrix3x2f pose,
     Int2ObjectMap<List<ChunkPos>> chunks,
@@ -21,7 +21,7 @@ public record ColoredChunkDataRenderState(
     @Nullable ScreenRectangle bounds
 ) implements GuiElementRenderState {
     public ColoredChunkDataRenderState(
-        RenderPipeline pipeline,
+        GuiPipeline pipeline,
         TextureSetup textureSetup,
         Matrix3x2f pose,
         Int2ObjectMap<List<ChunkPos>> chunks,

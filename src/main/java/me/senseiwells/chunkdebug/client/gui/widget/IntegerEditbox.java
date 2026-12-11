@@ -44,7 +44,7 @@ public class IntegerEditbox extends EditBox {
     }
 
 	@Override
-	public void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+	public void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
 		int minX = this.getX();
 		int minY = this.getY();
 		int maxX = minX + this.getWidth();
@@ -58,7 +58,7 @@ public class IntegerEditbox extends EditBox {
 		}
 
 		this.height += 1;
-		super.extractWidgetRenderState(graphics, mouseX, mouseY, a);
+		super.extractWidgetRenderState(graphics);
 		this.height -= 1;
 
 		if (!this.valid) {

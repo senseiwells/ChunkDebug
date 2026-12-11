@@ -25,7 +25,7 @@ public class ArrowButton extends AbstractButton {
     }
 
 	@Override
-	protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+	protected void extractContents(GuiGraphicsExtractor graphics) {
 		int minX = this.getX();
 		int minY = this.getY();
 		int maxX = minX + this.getWidth();

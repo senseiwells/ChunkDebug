@@ -16,7 +16,6 @@ public class ChunkDistanceManagerMixin implements ChunkDebugTrackerHolder {
 	@NonNull
 	@Override
 	public ChunkDebugTracker chunkdebug$getTracker() {
-
 		ServerLevel level = ((ChunkMapAccessor) this.this$0).getLevel();
 		return ((ChunkDebugTrackerHolder) level).chunkdebug$getTracker();
 	}

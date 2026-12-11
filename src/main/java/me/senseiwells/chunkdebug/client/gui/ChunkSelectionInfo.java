@@ -88,7 +88,6 @@ public record ChunkSelectionInfo(
 				.append(prettify(selection.sizeZ()));
 			location.add(Component.translatable("chunk-debug.info.area", area));
 
-			// noinspection NullableProblems
 			List<ImmutableChunkData> selected = selection.stream()
 				.mapToObj(chunks::get)
 				.filter(Objects::nonNull)

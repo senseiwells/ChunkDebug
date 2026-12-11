@@ -17,10 +17,10 @@ import me.senseiwells.chunkdebug.common.utils.ImmutableChunkData;
 import me.senseiwells.chunkdebug.common.utils.ImmutableChunkData.Ticket;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.gui.render.TextureSetup;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.ARGB;
@@ -178,7 +178,7 @@ public class ChunkDebugMap {
 		for (ImmutableChunkData data : state.chunks.values()) {
 			ChunkPos pos = data.position();
 			int color = this.calculateChunkColor(data);
-			List<ChunkPos> positions = states.computeIfAbsent(color, c -> new ObjectArrayList<>());
+			List<ChunkPos> positions = states.computeIfAbsent(color, _ -> new ObjectArrayList<>());
 			positions.add(pos);
 		}
 
@@ -189,7 +189,7 @@ public class ChunkDebugMap {
 				ImmutableChunkData data = entry.getValue();
 				ChunkPos pos = data.position();
 				int color = this.calculateChunkColor(data) & alpha;
-				List<ChunkPos> positions = states.computeIfAbsent(color, c -> new ObjectArrayList<>());
+				List<ChunkPos> positions = states.computeIfAbsent(color, _ -> new ObjectArrayList<>());
 				positions.add(pos);
 			}
 		}
@@ -197,7 +197,7 @@ public class ChunkDebugMap {
 		Matrix3x2f matrix = new Matrix3x2f(graphics.pose());
 		ScreenRectangle scissor = graphics.scissorStack.peek();
 		ColoredChunkDataRenderState data = new ColoredChunkDataRenderState(
-			RenderPipelines.GUI, TextureSetup.noTexture(), matrix, states, scissor
+			GuiPipeline.DEFAULT, TextureSetup.noTexture(), matrix, states, scissor
 		);
 		graphics.guiRenderState.addGuiElement(data);
 
@@ -212,10 +212,11 @@ public class ChunkDebugMap {
 		}
 	}
 
-	void renderChunkSelecting(GuiGraphicsExtractor graphics, double mouseX, double mouseY) {
+	void renderChunkSelecting(GuiGraphicsExtractor graphics) {
 		DimensionState state = this.state();
 		if (state.first != null) {
-			ChunkSelection selection = new ChunkSelection(state.first, this.convertScreenToChunkPos(mouseX, mouseY));
+			ChunkPos second = this.convertScreenToChunkPos(graphics.mouseX(), graphics.mouseY());
+			ChunkSelection selection = new ChunkSelection(state.first, second);
 			this.renderChunkSelection(graphics, selection, SELECTING_OUTLINE_COLOR);
 		}
 	}

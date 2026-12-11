@@ -20,7 +20,7 @@ public class ToggleButton extends AbstractButton {
 	}
 
 	public ToggleButton(int x, int y, int size) {
-		this(x, y, size, b -> {});
+		this(x, y, size, _ -> {});
 	}
 
 	public void setToggled(boolean toggled) {
@@ -38,7 +38,7 @@ public class ToggleButton extends AbstractButton {
 	}
 
 	@Override
-	protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+	protected void extractContents(GuiGraphicsExtractor graphics) {
 		int minX = this.getX();
 		int minY = this.getY();
 		int maxX = minX + this.getWidth();

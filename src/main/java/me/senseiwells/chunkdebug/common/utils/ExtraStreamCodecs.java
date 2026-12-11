@@ -24,7 +24,7 @@ public class ExtraStreamCodecs {
 
 	public static final StreamCodec<RegistryFriendlyByteBuf, ResourceKey<Level>> DIMENSION = StreamCodec.of(ExtraStreamCodecs::encodeDimension, ExtraStreamCodecs::decodeDimension);
 	public static final StreamCodec<RegistryFriendlyByteBuf, List<ResourceKey<Level>>> DIMENSIONS = ByteBufCodecs.<RegistryFriendlyByteBuf, ResourceKey<Level>>list().apply(DIMENSION);
-	public static final StreamCodec<ByteBuf, Optional<ChunkStatus>> OPTIONAL_CHUNK_STATUS = ByteBufCodecs.fromCodec(ExtraCodecs.OPTIONAL_CHUNK_STATUS);
+	public static final StreamCodec<ByteBuf, Optional<ChunkStatus>> OPTIONAL_CHUNK_STATUS = ByteBufCodecs.fromCodecTrusted(ExtraCodecs.OPTIONAL_CHUNK_STATUS);
 	public static final StreamCodec<FriendlyByteBuf, Ticket> TICKET = StreamCodec.of(ExtraStreamCodecs::encodeTicket, ExtraStreamCodecs::decodeTicket);
 	public static final StreamCodec<FriendlyByteBuf, List<Ticket>> TICKETS = ByteBufCodecs.<FriendlyByteBuf, Ticket>list().apply(TICKET);
 

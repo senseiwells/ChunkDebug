@@ -55,7 +55,6 @@ public class ChunkDebugServer implements ModInitializer {
 		ServerPlayNetworking.registerGlobalReceiver(ChunkRefreshPayload.TYPE, this::handleRefresh);
 	}
 
-	@SuppressWarnings("UnstableApiUsage")
     public boolean isPermitted(ServerPlayer player) {
 		if (player.level().getServer().isDedicatedServer() && this.config.requirePermissions()) {
 			return player.checkPermission(ChunkDebug.id("map"), PermissionLevel.GAMEMASTERS);

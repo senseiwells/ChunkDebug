@@ -6,10 +6,10 @@ import me.senseiwells.chunkdebug.client.gui.widget.ArrowButton;
 import net.minecraft.client.gui.ActiveTextCollector;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.gui.render.TextureSetup;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 import org.joml.Matrix3x2f;
@@ -34,7 +34,7 @@ public class RenderUtils {
 		ScreenRectangle scissor = graphics.scissorStack.peek();
 		Matrix3x2f pose = new Matrix3x2f(graphics.pose());
 		FloatColoredRectangleRenderState state = new FloatColoredRectangleRenderState(
-			RenderPipelines.GUI, TextureSetup.noTexture(), pose, minX, minY, maxX, maxY, color, color, scissor
+			GuiPipeline.DEFAULT, TextureSetup.noTexture(), pose, minX, minY, maxX, maxY, color, color, scissor
 		);
 		graphics.guiRenderState.addGuiElement(state);
 	}
@@ -52,7 +52,7 @@ public class RenderUtils {
 		ScreenRectangle scissor = graphics.scissorStack.peek();
 		Matrix3x2f copy = pose.rotateAbout(angle * Mth.DEG_TO_RAD, (minX + maxX) / 2, (minY + maxY) / 2, new Matrix3x2f());
 		FloatColoredTriangleRenderState state = new FloatColoredTriangleRenderState(
-			RenderPipelines.GUI, TextureSetup.noTexture(), copy, minX, minY, maxX, maxY, color, scissor
+			GuiPipeline.DEFAULT, TextureSetup.noTexture(), copy, minX, minY, maxX, maxY, color, scissor
 		);
 		graphics.guiRenderState.addGuiElement(state);
 		graphics.pose().popMatrix();
@@ -146,7 +146,7 @@ public class RenderUtils {
 
 	public static void setVisible(boolean visible, AbstractWidget... widgets) {
 		for (AbstractWidget widget : widgets) {
-			widget.visible = visible;
+			widget.setVisible(visible);
 		}
 	}
 }

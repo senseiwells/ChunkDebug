@@ -15,7 +15,6 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Mth;
 import org.jspecify.annotations.Nullable;
 
 import java.util.*;
@@ -153,7 +152,7 @@ public class ChunkDebugScreen extends Screen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
 		this.extractBlurredBackground(graphics);
 
 		ChunkDebugMap.DimensionState state = this.map.state();
@@ -164,7 +163,7 @@ public class ChunkDebugScreen extends Screen {
 
 		this.map.renderMap(graphics, state);
 
-		this.map.renderChunkSelecting(graphics, mouseX, mouseY);
+		this.map.renderChunkSelecting(graphics);
 		this.map.renderChunkClusters(graphics);
 
 		graphics.pose().popMatrix();
@@ -183,7 +182,7 @@ public class ChunkDebugScreen extends Screen {
 			this.chunkPosZ.setIntValue(this.map.center.z());
 		}
 
-		super.extractRenderState(graphics, mouseX, mouseY, a);
+		super.extractRenderState(graphics);
 	}
 
     @Override
@@ -216,7 +215,7 @@ public class ChunkDebugScreen extends Screen {
     }
 
 	@Override
-	public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+	public void extractBackground(GuiGraphicsExtractor graphics) {
 
 	}
 
@@ -282,7 +281,7 @@ public class ChunkDebugScreen extends Screen {
 	@Override
 	public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
 		if (this.map.getMinimapBounds().contains(mouseX, mouseY)) {
-			this.map.config.minimapSize = Mth.clamp(this.map.config.minimapSize + (int) scrollY, 20, 200);
+			this.map.config.minimapSize = Math.clamp(this.map.config.minimapSize + (int) scrollY, 20, 200);
 			return true;
 		}
 
@@ -290,7 +289,7 @@ public class ChunkDebugScreen extends Screen {
 		double currentX = (mouseX - state.offsetX) / state.scale;
 		double currentY = (mouseY - state.offsetY) / state.scale;
 
-		state.scale = Mth.clamp(state.scale + (float) scrollY * 0.5F, 1.0F, 64.0F);
+		state.scale = Math.clamp(state.scale + (float) scrollY * 0.5F, 1.0F, 64.0F);
 		state.offsetX = (float) (mouseX - currentX * state.scale);
 		state.offsetY = (float) (mouseY - currentY * state.scale);
 		return true;
@@ -386,14 +385,15 @@ public class ChunkDebugScreen extends Screen {
 	}
 
 	private void renderChunkSelectionMenu(GuiGraphicsExtractor graphics, ChunkDebugMap.DimensionState state) {
-		this.breakdown.visible = state.selection != null;
-		if (!this.breakdown.visible || !this.breakdown.isToggled()) {
+		this.breakdown.setVisible(state.selection != null);
+		if (!this.breakdown.isVisible() || !this.breakdown.isToggled()) {
 			return;
 		}
 
 		graphics.pose().pushMatrix();
 
-		ChunkSelectionInfo info = ChunkSelectionInfo.create(state.selection, state.chunks());
+        assert state.selection != null;
+        ChunkSelectionInfo info = ChunkSelectionInfo.create(state.selection, state.chunks());
 
 		int padding = MENU_PADDING;
 		int width = info.getMaxWidth(this.font) + 4 * padding;

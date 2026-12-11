@@ -17,7 +17,6 @@ import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -90,7 +89,7 @@ public class ChunkDebugClient implements ClientModInitializer {
 	}
 
 	@ApiStatus.Internal
-	public void onGuiRender(GuiGraphicsExtractor graphics, @SuppressWarnings("unused") DeltaTracker tracker) {
+	public void onGuiRender(GuiGraphicsExtractor graphics) {
 		if (this.map != null) {
 			this.map.renderMinimap(graphics);
 		}

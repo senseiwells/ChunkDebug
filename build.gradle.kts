@@ -6,7 +6,7 @@ plugins {
 	java
 }
 
-val modVersion = "2.9.1"
+val modVersion = "2.10.0"
 val releaseVersion = "${modVersion}+${libs.versions.minecraft.get()}"
 version = releaseVersion
 group = "me.senseiwells"
@@ -72,7 +72,7 @@ tasks {
 		file = jar.get().archiveFile
 		changelog.set(
 			"""
-			- Fix vanilla keybinds appearing twice in controls menu with the controlling mod
+			- Update to 26.4
             """.trimIndent()
 		)
 		type = STABLE
